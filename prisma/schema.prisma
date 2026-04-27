@@ -18,6 +18,7 @@ model User {
   password  String
   role Role @default(USER)
   agent Agent[]
+  documents Document[]
   createdAt DateTime @default(now())
 }
 
@@ -33,4 +34,18 @@ model Agent {
   createdAt   DateTime @default(now())
 }
 
+model Metric {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  range     String
+  status    String
+}
 
+model Document {
+  id        String   @id @default(uuid())
+  name      String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}

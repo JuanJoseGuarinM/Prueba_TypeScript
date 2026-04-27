@@ -13,6 +13,16 @@ export default function RegisterForm() {
 
         try {
             e.preventDefault();
+
+            if (password.length < 6) {
+                Swal.fire({
+                    title: 'Error',
+                    text: 'La contraseña debe tener al menos 6 caracteres',
+                    icon: 'error',
+                });
+                return;
+            }
+
             const res = await fetch('/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -33,8 +43,12 @@ export default function RegisterForm() {
                 showConfirmButton: false,
             });
 
+            // Limpiamos cualquier sesión vieja antes de ir al login
+            await fetch('/api/auth/logout', { method: 'POST' });
+            localStorage.removeItem('usuario-logueado');
+
             localStorage.setItem("usuario-registrado", JSON.stringify({ email }));
-            router.push('/login');
+            window.location.href = '/login';
 
         } catch (err: unknown) {
             const errorMessage = err instanceof Error ? err.message : "Ocurrió un problema";
@@ -50,25 +64,26 @@ export default function RegisterForm() {
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
-            <h2 className="text-xl font-semibold text-white/90 text-center mb-2">Crea tu cuenta</h2>
+            <h2 className="text-xl font-semibold text-slate-900 text-center mb-2">Crea tu cuenta</h2>
 
             <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-400 ml-1">Correo Electrónico</label>
+                <label className="text-sm font-medium text-slate-700 ml-1">Correo Electrónico</label>
                 <input
                     type="email"
                     placeholder="ejemplo@correo.com"
-                    className="w-full bg-white/5 border border-white/10 p-3 rounded-xl text-white placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+                    className="w-full bg-gray-50 border border-gray-300 p-3 rounded-xl text-slate-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                 />
             </div>
 
             <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-400 ml-1">Contraseña</label>
+                <label className="text-sm font-medium text-slate-700 ml-1">Contraseña</label>
                 <input
                     type="password"
                     placeholder="••••••••"
-                    className="w-full bg-white/5 border border-white/10 p-3 rounded-xl text-white placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+                    minLength={6}
+                    className="w-full bg-gray-50 border border-gray-300 p-3 rounded-xl text-slate-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                 />
@@ -84,7 +99,7 @@ export default function RegisterForm() {
             <div className="text-center mt-2">
                 <p className="text-sm text-gray-500">
                     ¿Ya tienes cuenta?{" "}
-                    <Link href="/login" className="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                    <Link href="/login" className="text-blue-600 hover:text-blue-500 font-medium transition-colors">
                         Inicia sesión aquí
                     </Link>
                 </p>

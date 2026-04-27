@@ -1,14 +1,24 @@
 
 import { SignJWT, jwtVerify } from 'jose';
 
-const accessToken = new TextEncoder().encode(process.env.ACCESS_SECRET);
-const refreshToken = new TextEncoder().encode(process.env.REFRESH_SECRET);
+// Prefer explicit JWT_* env names; fall back to legacy names if present.
+const ACCESS_SECRET_RAW = process.env.JWT_ACCESS_SECRET || process.env.ACCESS_SECRET || "";
+const REFRESH_SECRET_RAW = process.env.JWT_REFRESH_SECRET || process.env.REFRESH_SECRET || "";
+
+if (!ACCESS_SECRET_RAW || !REFRESH_SECRET_RAW) {
+    throw new Error(
+        "JWT secrets not found. Set `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` in your environment."
+    );
+}
+
+const accessToken = new TextEncoder().encode(ACCESS_SECRET_RAW);
+const refreshToken = new TextEncoder().encode(REFRESH_SECRET_RAW);
 
 interface JWTPayload {
     id: number;
     email: string;
     role: 'ADMIN' | 'USER';
-    [key: string]: any;
+    [key: string]: unknown;
 }
 
 export async function generateAccessToken(payload: JWTPayload) {
@@ -29,7 +39,7 @@ export async function validateAccessToken(token: string) {
     try {
         const { payload } = await jwtVerify(token, accessToken);
         return payload as unknown as JWTPayload;
-    } catch (error) {
+    } catch {
         return null;
     }
 }
@@ -38,7 +48,7 @@ export async function validateRefreshToken(token: string) {
     try {
         const { payload } = await jwtVerify(token, refreshToken);
         return payload as unknown as JWTPayload;
-    } catch (error) {
+    } catch {
         return null;
     }
 }

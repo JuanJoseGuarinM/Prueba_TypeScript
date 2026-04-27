@@ -12,6 +12,13 @@ export async function POST(req: Request) {
             );
         }
 
+        if (password.length < 6) {
+            return NextResponse.json(
+                { message: "La contraseña debe tener al menos 6 caracteres" },
+                { status: 400 }
+            );
+        }
+
         await registerUser({ email, password });
         return NextResponse.json(
             { message: "Registrado" },

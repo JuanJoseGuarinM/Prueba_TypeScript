@@ -139,6 +139,21 @@ exports.Prisma.AgentScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.MetricScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  range: 'range',
+  status: 'status'
+};
+
+exports.Prisma.DocumentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -165,7 +180,9 @@ exports.Role = exports.$Enums.Role = {
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Agent: 'Agent'
+  Agent: 'Agent',
+  Metric: 'Metric',
+  Document: 'Document'
 };
 
 /**

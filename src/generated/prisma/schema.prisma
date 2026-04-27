@@ -13,12 +13,13 @@ enum Role {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
   password  String
-  role      Role     @default(USER)
+  role      Role       @default(USER)
   agent     Agent[]
-  createdAt DateTime @default(now())
+  documents Document[]
+  createdAt DateTime   @default(now())
 }
 
 model Agent {
@@ -31,4 +32,20 @@ model Agent {
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
   createdAt   DateTime @default(now())
+}
+
+model Metric {
+  id     String @id @default(uuid())
+  name   String
+  type   String
+  range  String
+  status String
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  name      String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
 }

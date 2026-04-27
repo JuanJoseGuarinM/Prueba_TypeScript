@@ -12,12 +12,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Always use a light (white) theme. Removed dark-mode overrides to keep UI bright. */
 
 body {
   background: var(--background);
